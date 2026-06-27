@@ -1,0 +1,135 @@
+# Web Cache Deception — Delimiter Fuzzing List
+# Use with Burp Intruder (disable URL encoding under Payload Encoding)
+# Test each character by inserting between the path and a static extension
+# e.g. /profile<DELIMITER>wcd.css
+#
+# Format:
+# Raw character | URL-encoded | Notes
+
+# ─────────────────────────────────────────────────────
+# STANDARD URL DELIMITERS
+# ─────────────────────────────────────────────────────
+
+?           # Query string delimiter — browsers may encode
+#           # Fragment — browsers strip before sending; try %23
+&           # Query param separator
+=           # Key=value separator
+
+# ─────────────────────────────────────────────────────
+# SEMICOLONS & MATRIX VARIABLES
+# ─────────────────────────────────────────────────────
+
+;           # Java Spring matrix variables — HIGH PRIORITY
+%3b         # URL-encoded ;
+
+# ─────────────────────────────────────────────────────
+# DOT / EXTENSION SEPARATORS
+# ─────────────────────────────────────────────────────
+
+.           # Ruby on Rails response format delimiter
+%2e         # URL-encoded .
+
+# ─────────────────────────────────────────────────────
+# NULL BYTES & CONTROL CHARACTERS
+# ─────────────────────────────────────────────────────
+
+%00         # Null byte — OpenLiteSpeed, some PHP configs — HIGH PRIORITY
+%0a         # Newline (LF)
+%0d         # Carriage return (CR)
+%09         # Horizontal tab
+%0b         # Vertical tab
+%0c         # Form feed
+%1c         # File separator
+%1d         # Group separator
+%1e         # Record separator
+%1f         # Unit separator
+
+# ─────────────────────────────────────────────────────
+# ENCODED STANDARD DELIMITERS
+# ─────────────────────────────────────────────────────
+
+%23         # Encoded # — useful when browser would strip raw #
+%3f         # Encoded ? — cache applies rule on encoded URL, then forwards decoded to origin
+%26         # Encoded &
+%3d         # Encoded =
+%2f         # Encoded /
+%5c         # Encoded \
+
+# ─────────────────────────────────────────────────────
+# SPACE VARIANTS
+# ─────────────────────────────────────────────────────
+
+%20         # Standard space
++           # Space in query strings
+%2b         # Encoded +
+%a0         # Non-breaking space
+
+# ─────────────────────────────────────────────────────
+# BRACKETS & BRACES (browsers encode these — test via Burp)
+# ─────────────────────────────────────────────────────
+
+%7b         # {
+%7d         # }
+%5b         # [
+%5d         # ]
+%3c         # <
+%3e         # >
+
+# ─────────────────────────────────────────────────────
+# SPECIAL PATH CHARACTERS
+# ─────────────────────────────────────────────────────
+
+@           # Used in some frameworks as parameter delimiter
+%40         # Encoded @
+!           # Sometimes used in routing
+%21         # Encoded !
+~           # Tilde — some servers treat as alias or delimiter
+%7e         # Encoded ~
+`           # Backtick
+%60         # Encoded backtick
+^           # Caret
+%5e         # Encoded ^
+|           # Pipe
+%7c         # Encoded |
+\           # Backslash — IIS may treat as path separator
+%5c         # Encoded \
+
+# ─────────────────────────────────────────────────────
+# COMMA & COLON
+# ─────────────────────────────────────────────────────
+
+,           # Some REST APIs use comma-separated path params
+%2c         # Encoded ,
+:           # Used in some frameworks (e.g., Symfony _format)
+%3a         # Encoded :
+
+# ─────────────────────────────────────────────────────
+# UNICODE & OVERLONG ENCODING VARIANTS
+# ─────────────────────────────────────────────────────
+
+%c0%af      # Overlong encoding of /
+%e0%80%af   # Double overlong /
+%uff0f      # Unicode fullwidth /
+%u002f      # IIS Unicode /
+%u003f      # IIS Unicode ?
+%u0023      # IIS Unicode #
+
+# ─────────────────────────────────────────────────────
+# DOUBLE ENCODING
+# ─────────────────────────────────────────────────────
+
+%253f       # Double-encoded ? (%3f encoded again)
+%2523       # Double-encoded #
+%253b       # Double-encoded ;
+%2500       # Double-encoded null
+
+# ─────────────────────────────────────────────────────
+# PATH TRAVERSAL SEQUENCES (for normalization attacks)
+# ─────────────────────────────────────────────────────
+
+../         # Standard traversal — browsers resolve this
+..%2f       # Encoded slash — use this in Burp
+%2e%2e%2f   # Fully encoded traversal
+%2e%2e/     # Partially encoded
+..%5c       # Windows-style traversal
+%2e%2e%5c   # Encoded Windows traversal

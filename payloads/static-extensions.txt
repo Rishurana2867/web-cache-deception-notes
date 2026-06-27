@@ -1,0 +1,71 @@
+# Static File Extensions for WCD Testing
+# Try appending these to crafted URLs
+# e.g. /profile;wcd<EXT>
+
+# ─────────────────────────────────────────────────────
+# HIGH PRIORITY — Cached by almost every CDN by default
+# ─────────────────────────────────────────────────────
+.css
+.js
+.ico
+.png
+.jpg
+.jpeg
+.gif
+.svg
+.woff
+.woff2
+.ttf
+.otf
+.eot
+
+# ─────────────────────────────────────────────────────
+# MEDIUM PRIORITY
+# ─────────────────────────────────────────────────────
+.txt
+.xml
+.json
+.html
+.htm
+.pdf
+.zip
+.tar
+.gz
+.map
+.webp
+.avif
+.mp4
+.webm
+.mp3
+.ogg
+
+# ─────────────────────────────────────────────────────
+# WORTH TRYING
+# ─────────────────────────────────────────────────────
+.exe
+.dmg
+.pkg
+.msi
+.apk
+.ipa
+.jar
+.war
+.ear
+
+# ─────────────────────────────────────────────────────
+# LESS COMMON BUT POSSIBLE
+# ─────────────────────────────────────────────────────
+.bmp
+.tiff
+.tif
+.swf
+.flv
+.avi
+.mov
+.csv
+.xls
+.xlsx
+.doc
+.docx
+.ppt
+.pptx
